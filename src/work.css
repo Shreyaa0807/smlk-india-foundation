@@ -1,0 +1,44 @@
+.health-article > img {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #f2f4f2;
+}
+
+.work-summary {
+  display: block;
+  max-width: 860px;
+}
+
+.summary-pair {
+  margin: 0 0 22px;
+  padding: 22px 26px;
+  border-left: 3px solid #8bb99a;
+  border-radius: 0 12px 12px 0;
+  background: #f6faf7;
+}
+
+.summary-pair p {
+  color: #33463a;
+  line-height: 1.8;
+}
+
+.summary-pair p[lang='hi'] {
+  margin: 0 0 12px;
+  font-family: Arial, 'Noto Sans Devanagari', sans-serif;
+  font-size: 17px;
+}
+
+.summary-pair p[lang='en'] {
+  margin: 0;
+  padding-left: 15px;
+  border-left: 1px solid #cbdccf;
+  color: #64736a;
+  font-size: 15px;
+}
+
+.summary-pair strong {
+  color: #1b653e;
+  font-weight: 700;
+}
