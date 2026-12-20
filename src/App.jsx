@@ -122,7 +122,9 @@ const achievementImages = [
   { file: 'award-07.jpg', caption: 'Aakash Hospital appreciation for community camps' },
   { file: 'award-08.jpg', caption: 'MCD Primary School appreciation' },
   { file: 'award-09.jpg', caption: 'PBRI appreciation' },
-  { file: 'award-10.jpg', caption: 'MSME recognition' }
+  { file: 'award-10.jpg', caption: 'MSME recognition' },
+  { file: 'award-11.jpg', caption: 'Appreciation for community work at SBV Janta Flats, Hastal' },
+  { file: 'award-12.jpg', caption: 'MCD recognition for school community support' }
 ];
 function Achievements() {
   const [selectedImage, setSelectedImage] = useState(null);
