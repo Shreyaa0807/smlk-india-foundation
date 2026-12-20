@@ -735,33 +735,56 @@
   border: 0;
 }
 
-.animated-mantra {
-  margin-top: 32px;
-  padding: 54px 8% 60px;
-  background-color: #f7faf7;
-  background-image: radial-gradient(rgba(27, 101, 62, 0.1) 1px, transparent 1px);
-  background-size: 24px 24px;
+.home-photo-prayer {
+  position: absolute;
+  z-index: 2;
+  right: 34px;
+  bottom: 82px;
+  left: 34px;
+  padding: 16px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 14px;
+  background: rgba(15, 47, 31, 0.68);
   text-align: center;
+  backdrop-filter: blur(8px);
 }
 
-.animated-mantra .eyebrow {
-  margin-bottom: 12px;
+.home-photo-prayer .eyebrow {
+  margin-bottom: 7px;
+  color: #d7eddf;
 }
 
 .animated-mantra-text {
   max-width: 1120px;
   margin: 0 auto;
-  color: #164b31;
+  color: #fff;
   font-family: Arial, 'Noto Sans Devanagari', sans-serif;
-  font-size: clamp(22px, 3vw, 38px);
+  font-size: clamp(18px, 2.2vw, 30px);
   font-weight: 800;
-  line-height: 1.9;
+  line-height: 1.65;
 }
 
 .animated-mantra-visual > span {
   display: inline-block;
+  opacity: 0;
   white-space: pre;
+}
+
+.home-photo-prayer.is-visible .animated-mantra-visual > span {
   animation: mantra-letter-form 0.48s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-mantra-visual > span {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    clip-path: none;
+  }
+
+  .welcome-ribbon-track {
+    animation: none;
+  }
 }
 
 .welcome {
@@ -769,8 +792,20 @@
   max-width: none;
   margin: 0;
   padding: 86px 8% 94px;
-  background: linear-gradient(135deg, #12482f, #1d6842);
+  position: relative;
+  isolation: isolate;
+  background: #12482f;
   color: #fff;
+}
+
+.welcome::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(rgba(18, 72, 47, 0.52), rgba(18, 72, 47, 0.58)),
+    url('/assets/compassion-background.png') center 48% / cover no-repeat;
+  content: '';
 }
 
 .welcome .flower,
@@ -781,15 +816,38 @@
 .welcome h2,
 .welcome h2 em {
   color: #fff;
-  font-weight: 800;
+  font-weight: 900;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
 }
 
-.welcome p {
-  max-width: 780px;
-  margin: 0 auto 28px;
-  color: #edf5ef;
-  font-size: 16px;
-  font-weight: 600;
+.welcome h2 em {
+  font-style: normal;
+}
+
+.welcome-ribbon {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  background: #103f2b;
+  backdrop-filter: blur(7px);
+}
+
+.welcome-ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: welcome-ribbon-flow 42s linear infinite;
+}
+
+.welcome-ribbon-copy {
+  flex: 0 0 max-content;
+  padding: 14px 5vw;
+  color: #fff;
+  font-size: clamp(14px, 1.25vw, 17px);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
 }
 
 .welcome .action {
@@ -857,6 +915,16 @@
   }
 }
 
+@keyframes welcome-ribbon-flow {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @keyframes mantra-letter-form {
   from {
     opacity: 0;
@@ -888,18 +956,26 @@
     padding-right: 38px;
   }
 
-  .animated-mantra {
-    margin-top: 22px;
-    padding: 42px 6%;
+  .home-photo-prayer {
+    right: 14px;
+    bottom: 68px;
+    left: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
   }
 
   .animated-mantra-text {
-    font-size: 23px;
-    line-height: 1.8;
+    font-size: 16px;
+    line-height: 1.55;
   }
 
   .welcome {
     padding: 65px 6%;
+  }
+
+  .welcome-ribbon-copy {
+    padding: 12px 7vw;
+    font-size: 14px;
   }
 }
 
@@ -1050,5 +1126,21 @@
   .home-photo-count {
     top: 16px;
     right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-ribbon-track {
+    display: block;
+    width: auto;
+  }
+
+  .welcome-ribbon-copy {
+    display: none;
+  }
+
+  .welcome-ribbon-copy:first-child {
+    display: block;
+    white-space: normal;
   }
 }

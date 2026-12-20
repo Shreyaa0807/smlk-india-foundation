@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Routes, Route, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Menu, X, ArrowRight, Mail, Facebook } from 'lucide-react';
 import { gsap } from 'gsap'; import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -7,6 +7,7 @@ import { useMemo } from 'react';
 import SEO from './components/SEO.jsx';
 gsap.registerPlugin(ScrollTrigger);
 const A = '/assets/'; const mantra = 'सर्वे भवन्तु सुखिनः। सर्वे सन्तु निरामयाः। सर्वे भद्राणि पश्यन्तु। मा कश्चित् दुःखभाग्भवेत्।';
+const welcomeMessage = 'Established in 2017, S M Lok Kalyan India Foundation works towards the wellbeing and empowerment of underprivileged children, youth, women and families through education, healthcare, agriculture and grassroots development.';
 const groups = [{ label: 'About Us', items: [['Our Journey', '/about/journey'], ['Mission & Vision', '/about/mission-vision'], ['Founder’s Message', '/about/founder'], ['Our Objectives', '/about/objectives']] }, { label: 'Our Work', items: [['Education & Literacy', '/work/education'], ['Healthcare & Family Welfare', '/work/health'], ['Agriculture & Farmers', '/work/agriculture'], ['Village Adoption & Development', '/work/villages']] }, { label: 'Explore', items: [['Our Initiatives', '/initiatives'], ['Photo Gallery', '/gallery'], ['Messages of Goodwill', '/goodwill']] }, { label: 'Achievements', items: [['Awards & Recognition', '/achievements']] }];
 function Pic({ name, alt = '', className = '' }) { return <img src={A + name} alt={alt} className={className} loading="lazy" /> }
 function Action({ to, children }) { return <Link className="action" to={to}>{children}<ArrowUpRight size={17} /></Link> }
@@ -107,7 +108,25 @@ function PrayerTicker() {
 }
 
 function AnimatedMantra() {
-  return <section className="animated-mantra">
+  const [isVisible, setIsVisible] = useState(false);
+  const mantraRef = useRef(null);
+
+  useEffect(() => {
+    const element = mantraRef.current;
+    if (!element) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting);
+    }, { threshold: 0.15 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return <div ref={mantraRef} className={`home-photo-prayer${isVisible ? ' is-visible' : ''}`}>
     <span className="eyebrow">OUR GUIDING PRAYER</span>
     <p className="animated-mantra-text" lang="hi">
       <span className="visually-hidden">{mantra}</span>
@@ -115,7 +134,7 @@ function AnimatedMantra() {
         {mantraGraphemes.map((grapheme, index) => <span key={`${index}-${grapheme}`} style={{ animationDelay: `${index * 24}ms` }}>{grapheme}</span>)}
       </span>
     </p>
-  </section>;
+  </div>;
 }
 
 const homePhotos = [
@@ -132,7 +151,7 @@ function HomePhotoSlideshow() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => {
       setActiveSlide(index => (index + 1) % homePhotos.length);
-    }, 4000);
+    }, 1500);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -150,6 +169,7 @@ function HomePhotoSlideshow() {
         <Pic name={`mainpagephoto/${photo.file}`} alt={photo.alt} />
         <figcaption>{photo.title}</figcaption>
       </figure>)}
+      <AnimatedMantra />
       <span className="home-photo-count" aria-hidden="true">
         {String(activeSlide + 1).padStart(2, '0')} / {String(homePhotos.length).padStart(2, '0')}
       </span>
@@ -180,14 +200,18 @@ function Home() {
       </div>
     </section>
     <HomePhotoSlideshow />
-    <AnimatedMantra />
     <section className="welcome animate-in">
       <span className="flower">✳</span>
       <span className="eyebrow">WELCOME TO OUR FOUNDATION</span>
       <h2>Compassion in action.<br /><em>Progress with purpose.</em></h2>
-      <p>Established in 2017, S M Lok Kalyan India Foundation works towards the wellbeing and empowerment of underprivileged children, youth, women and families through education, healthcare, agriculture and grassroots development.</p>
       <Action to="/about/journey">About the foundation</Action>
     </section>
+    <div className="welcome-ribbon">
+      <span className="visually-hidden">{welcomeMessage}</span>
+      <div className="welcome-ribbon-track" aria-hidden="true">
+        {[0, 1].map(index => <span className="welcome-ribbon-copy" key={index}>{welcomeMessage}</span>)}
+      </div>
+    </div>
     <section className="founder-home split animate-in">
       <div className="founder-copy">
         <span className="eyebrow">FROM THE FOUNDER'S DESK</span>
