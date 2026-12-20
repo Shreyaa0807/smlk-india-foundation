@@ -7,7 +7,7 @@ import { useMemo } from 'react';
 import SEO from './components/SEO.jsx';
 gsap.registerPlugin(ScrollTrigger);
 const A = '/assets/'; const mantra = 'सर्वे भवन्तु सुखिनः। सर्वे सन्तु निरामयाः। सर्वे भद्राणि पश्यन्तु। मा कश्चित् दुःखभाग्भवेत्।';
-const groups = [{ label: 'About Us', items: [['Our Journey', '/about/journey'], ['Mission & Vision', '/about/mission-vision'], ['Founder’s Message', '/about/founder'], ['Our Objectives', '/about/objectives']] }, { label: 'Our Work', items: [['Education & Literacy', '/work/education'], ['Healthcare & Family Welfare', '/work/health'], ['Agriculture & Farmers', '/work/agriculture'], ['Village Adoption & Development', '/work/villages']] }, { label: 'Explore', items: [['Our Initiatives', '/initiatives'], ['Photo Gallery', '/gallery'], ['Messages of Goodwill', '/goodwill']] }];
+const groups = [{ label: 'About Us', items: [['Our Journey', '/about/journey'], ['Mission & Vision', '/about/mission-vision'], ['Founder’s Message', '/about/founder'], ['Our Objectives', '/about/objectives']] }, { label: 'Our Work', items: [['Education & Literacy', '/work/education'], ['Healthcare & Family Welfare', '/work/health'], ['Agriculture & Farmers', '/work/agriculture'], ['Village Adoption & Development', '/work/villages']] }, { label: 'Explore', items: [['Our Initiatives', '/initiatives'], ['Photo Gallery', '/gallery'], ['Messages of Goodwill', '/goodwill']] }, { label: 'Achievements', items: [['Awards & Recognition', '/achievements']] }];
 function Pic({ name, alt = '', className = '' }) { return <img src={A + name} alt={alt} className={className} loading="lazy" /> }
 function Action({ to, children }) { return <Link className="action" to={to}>{children}<ArrowUpRight size={17} /></Link> }
 function Header() { const [open, setOpen] = useState(false); const loc = useLocation(); useEffect(() => setOpen(false), [loc]); return <><div className="topline"><span>S M LOK KALYAN INDIA FOUNDATION · EST. 2017</span><a href="https://www.facebook.com/profile.php?id=61572339694613" target="_blank" rel="noreferrer">FOLLOW OUR JOURNEY ↗</a></div><header className="header"><Link to="/" className="brand"><Pic name="official-logo.jpg" alt="S M Lok Kalyan India Foundation logo" /><span>S M LOK KALYAN<small>INDIA FOUNDATION</small></span></Link><button className="mobile-toggle" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <X /> : <Menu />}</button><nav className={open ? 'nav open' : 'nav'}><NavLink end to="/">Home</NavLink>{groups.map(g => <div className="navgroup" key={g.label}><button type="button" onClick={e => e.currentTarget.parentElement.classList.toggle('expanded')}>{g.label}<ChevronDown size={14} /></button><div className="submenu">{g.items.map(([name, path]) => <NavLink key={path} to={path}>{name}</NavLink>)}</div></div>)}<NavLink className="nav-cta" to="/contact">Get Involved <ArrowUpRight size={15} /></NavLink></nav></header></> }
@@ -112,6 +112,50 @@ function Initiatives() { return <><Title kicker="OUR WORK" title={<>Initiatives 
 function Gallery() { return <><Title kicker="OUR GALLERY" title={<>Moments that<br /><em>matter.</em></>} subtitle="Original photographs supplied by S M Lok Kalyan India Foundation." /><section className="full-gallery">{Array.from({ length: 9 }, (_, i) => <figure key={i} className="animate-in"><Pic name={`event-${i + 1}.jpg`} alt={`Foundation programme photograph ${i + 1}`} /><figcaption>Foundation programme · Photograph {String(i + 1).padStart(2, '0')}</figcaption></figure>)}</section></> }
 const letterNames = ['Prof. Jagdish Mukhi', 'Radha Mohan Singh', 'Ashwini Kumar Choubey', 'Vijay Goel', 'Rajiv Pratap Rudy'];
 function Goodwill() { return <><Title kicker="MESSAGES OF GOODWILL" title={<>Words of<br /><em>encouragement.</em></>} subtitle="Historical correspondence received by the foundation, presented as original letter images." /><section className="letters">{letterNames.map((n, i) => <article key={n} className="letter animate-in"><a href={A + `letter-${i + 1}.jpg`} target="_blank" rel="noreferrer"><Pic name={`letter-${i + 1}.jpg`} alt={`Historical letter from ${n}`} /></a><div><span className="eyebrow">HISTORICAL CORRESPONDENCE</span><h2>{n}</h2><p>Original scanned letter of goodwill. Historical positions and statements should be interpreted in their original context, not as current endorsements.</p><a href={A + `letter-${i + 1}.jpg`} target="_blank" rel="noreferrer">View original letter image ↗</a></div></article>)}</section></> }
+const achievementImages = [
+  { file: 'award-01.jpg', caption: 'South Delhi Municipal Corporation appreciation' },
+  { file: 'award-02.jpg', caption: 'Human Care Medical Charitable Trust appreciation' },
+  { file: 'award-03.jpg', caption: 'Manipal Hospital appreciation for a blood donation camp' },
+  { file: 'award-04.jpg', caption: 'Recognition from Manipal Hospital' },
+  { file: 'award-05.jpg', caption: 'Aakash Healthcare certificate of appreciation' },
+  { file: 'award-06.jpg', caption: 'Aakash Healthcare recognition for community health activities' },
+  { file: 'award-07.jpg', caption: 'Aakash Hospital appreciation for community camps' },
+  { file: 'award-08.jpg', caption: 'MCD Primary School appreciation' },
+  { file: 'award-09.jpg', caption: 'PBRI appreciation' },
+  { file: 'award-10.jpg', caption: 'MSME recognition' }
+];
+function Achievements() {
+  const [selectedImage, setSelectedImage] = useState(null);
+  useEffect(() => {
+    if (selectedImage === null) return;
+    const previousOverflow = document.body.style.overflow;
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') setSelectedImage(null);
+    }
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedImage]);
+  const selected = selectedImage === null ? null : achievementImages[selectedImage];
+  return <>
+    <Title kicker="OUR ACHIEVEMENTS" title={<>Recognising service.<br /><em>Celebrating impact.</em></>} subtitle="For their dedicated service to the community, Mr Ranjan Jha and his team have received awards and appreciation from the Municipal Corporation of Delhi (MCD), hospitals and other institutions." />
+    <section className="achievement-gallery" aria-label="Awards and recognition">
+      {achievementImages.map((image, index) => <button type="button" className="achievement-card" key={image.file} onClick={() => setSelectedImage(index)} aria-label={`View ${image.caption}`}>
+        <span className="achievement-image"><img src={`${A}award/${image.file}`} alt={image.caption} loading="lazy" /></span>
+        <span className="achievement-caption">{image.caption}</span>
+        <span className="achievement-view">View image <ArrowUpRight size={15} /></span>
+      </button>)}
+    </section>
+    {selected && <div className="achievement-lightbox" role="dialog" aria-modal="true" aria-label={selected.caption} onClick={event => { if (event.target === event.currentTarget) setSelectedImage(null) }}>
+      <button type="button" className="achievement-close" onClick={() => setSelectedImage(null)} aria-label="Close image viewer"><X size={24} /></button>
+      <img src={`${A}award/${selected.file}`} alt={selected.caption} />
+      <p>{selected.caption}</p>
+    </div>}
+  </>;
+}
 function Contact() { const [v, setV] = useState({ name: '', email: '', subject: '', message: '' }); function submit(e) { e.preventDefault(); const params = new URLSearchParams({ view: 'cm', fs: '1', to: 'smlkindiafoundation@gmail.com', su: v.subject, body: `Name: ${v.name}\nEmail: ${v.email}\n\n${v.message}` }); window.location.href = `https://mail.google.com/mail/?${params.toString()}` }; return <><Title kicker="GET IN TOUCH" title={<>Let's make a<br /><em>difference together.</em></>} subtitle="Connect with S M Lok Kalyan India Foundation." /><section className="contact-layout"><div><span className="eyebrow">CONTACT THE FOUNDATION</span><h2>We'd love to<br />hear from you.</h2><p>For enquiries, collaboration and support, contact us by email or through our official Facebook page.</p><a href="mailto:smlkindiafoundation@gmail.com"><Mail size={19} /> smlkindiafoundation@gmail.com</a><a target="_blank" rel="noreferrer" href="https://www.facebook.com/profile.php?id=61572339694613"><Facebook size={19} /> Follow on Facebook</a></div><form onSubmit={submit}><h3>Send an enquiry</h3>{[['name', 'Your name'], ['email', 'Email address'], ['subject', 'Subject']].map(([key, label]) => <label key={key}>{label}<input required type={key === 'email' ? 'email' : 'text'} value={v[key]} onChange={e => setV({ ...v, [key]: e.target.value })} /></label>)}<label>Your message<textarea required rows={5} value={v.message} onChange={e => setV({ ...v, message: e.target.value })} /></label><button type="submit">Open email draft <ArrowRight size={18} /></button><p className="form-note">This opens Gmail with your enquiry details ready to review. It does not send the message directly.</p></form></section></> }
 function NotFound() { return <><Title kicker="PAGE NOT FOUND" title="We couldn't find that page." /><section className="link-banner"><Action to="/">Back to homepage</Action></section></> }
 
@@ -135,6 +179,10 @@ const seoPages = {
   '/about/objectives': {
     title: 'Our Objectives',
     description: 'Discover the objectives of S M Lok Kalyan India Foundation, including education, healthcare, modern agriculture, village development and women empowerment.'
+  },
+  '/achievements': {
+    title: 'Achievements and Recognition',
+    description: 'View certificates and appreciation recognising Mr Ranjan Jha and the team’s community service.'
   },
   '/initiatives': {
     title: 'Our Initiatives',
@@ -216,6 +264,7 @@ export default function App() {
           <Route path="/about/founder" element={<Founder />} />
           <Route path="/about/objectives" element={<Objectives />} />
 
+          <Route path="/achievements" element={<Achievements />} />
           <Route path="/initiatives" element={<Initiatives />} />
 
           {Object.keys(workMeta).map((id) => (
