@@ -15,15 +15,16 @@ function Footer() { return <footer className="footer"><div><span className="eyeb
 function Reveal() { const location = useLocation(); useEffect(() => { window.scrollTo(0, 0); const ctx = gsap.context(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; gsap.fromTo('.page-title h1,.page-title p,.home-circle>*', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .8, stagger: .11, ease: 'power2.out' }); gsap.utils.toArray('.animate-in').forEach(el => gsap.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .85, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } })) }); return () => { ctx.revert(); ScrollTrigger.getAll().forEach(t => t.kill()) } }, [location.pathname]); return null }
 function Title({ kicker, title, subtitle, className = '' }) { return <section className={`page-title ${className}`}><span className="eyebrow">{kicker}</span><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</section> }
 const agricultureHeroSlides = ['KS-1.jpeg', 'KS-2.jpg', 'KS-3.jpg'];
-function AgricultureTitle({ d }) {
+const healthcareHeroSlides = ['healthcare-1.jpeg', 'healthcare-2.jpeg', 'healthcare-3.jpeg'];
+function SlideshowTitle({ d, folder, images, className }) {
   const [activeSlide, setActiveSlide] = useState(0);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setInterval(() => setActiveSlide(index => (index + 1) % agricultureHeroSlides.length), 3000);
+    const timer = window.setInterval(() => setActiveSlide(index => (index + 1) % images.length), 3000);
     return () => window.clearInterval(timer);
-  }, []);
-  return <section className="page-title agriculture-page-title">
-    {agricultureHeroSlides.map((image, index) => <div key={image} className={`agriculture-slide${index === activeSlide ? ' is-active' : ''}`} style={{ backgroundImage: `url("${A}agriphoto/${image}")` }} aria-hidden="true" />)}
+  }, [images]);
+  return <section className={`page-title ${className}`}>
+    {images.map((image, index) => <div key={image} className={`title-slide${index === activeSlide ? ' is-active' : ''}`} style={{ backgroundImage: `url("${A}${folder}/${image}")` }} aria-hidden="true" />)}
     <span className="eyebrow">{d.tag}</span>
     <h1>{d.title.split(' & ')[0]}<br /><em>&amp; {d.title.split(' & ').slice(1).join(' & ')}</em></h1>
     <p>{d.desc}</p>
@@ -74,17 +75,21 @@ function WorkPage({ id }) {
   const d = workMeta[id];
   const featuredImages = id === 'agriculture'
     ? ['KS-3.jpg', 'KS-4.jfif', 'KS-6.jpg']
-    : ['edu-1.jpg', 'edu-2.jpg', 'edu-3.jpg'];
-  const featuredAlt = id === 'agriculture' ? 'Agriculture and farmers programme' : 'Education and literacy programme';
-  const featuredPage = id === 'education' || id === 'agriculture';
+    : id === 'health'
+      ? ['healthcare-4.jpeg', 'healthcare-5.jpeg', 'healthcare-6.jpeg']
+      : ['edu-1.jpg', 'edu-2.jpg', 'edu-3.jpg'];
+  const featuredAlt = id === 'agriculture' ? 'Agriculture and farmers programme' : id === 'health' ? 'Healthcare programme' : 'Education and literacy programme';
+  const featuredPage = id === 'education' || id === 'agriculture' || id === 'health';
   return <>
     {id === 'agriculture'
-      ? <AgricultureTitle d={d} />
+      ? <SlideshowTitle d={d} folder="agriphoto" images={agricultureHeroSlides} className="agriculture-page-title" />
+      : id === 'health'
+        ? <SlideshowTitle d={d} folder="healthcare" images={healthcareHeroSlides} className="healthcare-page-title" />
       : <Title kicker={d.tag} title={<>{d.title.split(' & ')[0]}<br /><em>{d.title.includes(' & ') ? '& ' + d.title.split(' & ').slice(1).join(' & ') : ''}</em></>} subtitle={d.desc} className={id === 'education' ? 'education-page-title' : ''} />}
     {featuredPage
-      ? <section className={`education-detail animate-in${id === 'agriculture' ? ' agriculture-detail' : ''}`}>
+      ? <section className={`education-detail animate-in${id === 'agriculture' ? ' agriculture-detail' : id === 'health' ? ' healthcare-detail' : ''}`}>
           <div className="education-gallery">
-            {featuredImages.map((image, index) => <figure key={image}><Pic name={id === 'agriculture' ? `agriphoto/${image}` : image} alt={`${featuredAlt} ${index + 1}`} /></figure>)}
+            {featuredImages.map((image, index) => <figure key={image}><Pic name={id === 'agriculture' ? `agriphoto/${image}` : id === 'health' ? `healthcare/${image}` : image} alt={`${featuredAlt} ${index + 1}`} /></figure>)}
           </div>
           <div className="education-summary">
             <div className="education-summary-heading"><span className="eyebrow">AT A GLANCE</span><h2>In brief.</h2></div>

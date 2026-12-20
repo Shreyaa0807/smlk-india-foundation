@@ -44,7 +44,8 @@
 }
 
 .page-title.education-page-title,
-.page-title.agriculture-page-title {
+.page-title.agriculture-page-title,
+.page-title.healthcare-page-title {
   position: relative;
   isolation: isolate;
   min-height: 360px;
@@ -58,7 +59,8 @@
 
 .page-title.education-page-title::before,
 .page-title.education-page-title::after,
-.page-title.agriculture-page-title::after {
+.page-title.agriculture-page-title::after,
+.page-title.healthcare-page-title::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -72,7 +74,8 @@
 }
 
 .page-title.education-page-title::after,
-.page-title.agriculture-page-title::after {
+.page-title.agriculture-page-title::after,
+.page-title.healthcare-page-title::after {
   z-index: -1;
   background:
     linear-gradient(90deg, rgba(0, 0, 0, 0.30), rgba(0, 0, 0, 0.12)),
@@ -80,7 +83,8 @@
 }
 
 .page-title.education-page-title .eyebrow,
-.page-title.agriculture-page-title .eyebrow {
+.page-title.agriculture-page-title .eyebrow,
+.page-title.healthcare-page-title .eyebrow {
   color: #d8eddf;
 }
 
@@ -89,17 +93,21 @@
 .page-title.education-page-title > p,
 .page-title.agriculture-page-title h1,
 .page-title.agriculture-page-title h1 em,
-.page-title.agriculture-page-title > p {
+.page-title.agriculture-page-title > p,
+.page-title.healthcare-page-title h1,
+.page-title.healthcare-page-title h1 em,
+.page-title.healthcare-page-title > p {
   color: #fff;
   text-shadow: 0 3px 18px rgba(0, 0, 0, 0.25);
 }
 
 .page-title.education-page-title > p,
-.page-title.agriculture-page-title > p {
+.page-title.agriculture-page-title > p,
+.page-title.healthcare-page-title > p {
   max-width: 760px;
 }
 
-.agriculture-slide {
+.title-slide {
   position: absolute;
   z-index: -2;
   inset: 0;
@@ -110,7 +118,7 @@
   transition: opacity 900ms ease-in-out;
 }
 
-.agriculture-slide.is-active {
+.title-slide.is-active {
   opacity: 0.38;
 }
 
@@ -169,7 +177,8 @@
 
 @media (max-width: 900px) {
   .page-title.education-page-title,
-  .page-title.agriculture-page-title {
+  .page-title.agriculture-page-title,
+  .page-title.healthcare-page-title {
     min-height: 320px;
   }
 
@@ -191,7 +200,8 @@
 
 @media (max-width: 600px) {
   .page-title.education-page-title,
-  .page-title.agriculture-page-title {
+  .page-title.agriculture-page-title,
+  .page-title.healthcare-page-title {
     min-height: 280px;
   }
 
