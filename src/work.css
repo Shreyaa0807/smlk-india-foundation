@@ -43,7 +43,8 @@
   font-weight: 700;
 }
 
-.page-title.education-page-title {
+.page-title.education-page-title,
+.page-title.agriculture-page-title {
   position: relative;
   isolation: isolate;
   min-height: 360px;
@@ -56,7 +57,8 @@
 }
 
 .page-title.education-page-title::before,
-.page-title.education-page-title::after {
+.page-title.education-page-title::after,
+.page-title.agriculture-page-title::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -69,31 +71,52 @@
   opacity: 0.38;
 }
 
-.page-title.education-page-title::after {
+.page-title.education-page-title::after,
+.page-title.agriculture-page-title::after {
   z-index: -1;
   background:
     linear-gradient(90deg, rgba(0, 0, 0, 0.30), rgba(0, 0, 0, 0.12)),
     radial-gradient(circle at 72% 50%, transparent 20%, rgba(0, 0, 0, 0.30) 100%);
 }
 
-.page-title.education-page-title .eyebrow {
+.page-title.education-page-title .eyebrow,
+.page-title.agriculture-page-title .eyebrow {
   color: #d8eddf;
 }
 
 .page-title.education-page-title h1,
 .page-title.education-page-title h1 em,
-.page-title.education-page-title > p {
+.page-title.education-page-title > p,
+.page-title.agriculture-page-title h1,
+.page-title.agriculture-page-title h1 em,
+.page-title.agriculture-page-title > p {
   color: #fff;
   text-shadow: 0 3px 18px rgba(0, 0, 0, 0.25);
 }
 
-.page-title.education-page-title > p {
+.page-title.education-page-title > p,
+.page-title.agriculture-page-title > p {
   max-width: 760px;
+}
+
+.agriculture-slide {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background-position: center 42%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 900ms ease-in-out;
+}
+
+.agriculture-slide.is-active {
+  opacity: 0.38;
 }
 
 .education-detail {
   display: grid;
-  grid-template-columns: minmax(320px, 46%) minmax(0, 54%);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: 6%;
   padding: 90px 8%;
   align-items: start;
@@ -145,7 +168,8 @@
 }
 
 @media (max-width: 900px) {
-  .page-title.education-page-title {
+  .page-title.education-page-title,
+  .page-title.agriculture-page-title {
     min-height: 320px;
   }
 
@@ -166,7 +190,8 @@
 }
 
 @media (max-width: 600px) {
-  .page-title.education-page-title {
+  .page-title.education-page-title,
+  .page-title.agriculture-page-title {
     min-height: 280px;
   }
 
