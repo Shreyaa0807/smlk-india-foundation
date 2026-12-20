@@ -89,7 +89,161 @@ function SlideshowTitle({ d, folder, images, className }) {
 }
 function SourceText({ name, from = 0 }) { return <div className="source-text" lang={['education', 'health'].includes(name) ? 'hi' : 'en'}>{(source[name] || []).slice(from).map((line, i) => <p key={i}>{line}</p>)}</div> }
 const objectives = source.master.slice(3, 9); const moreObjectives = source.master.slice(10, 21);
-function Home() { return <><div className="mantra"><span>OUR GUIDING PRAYER</span>{mantra}</div><section className="hero"><Pic name="home-hero.png" alt="Illustration of community education, healthcare, agriculture and renewable energy" /><div className="home-circle"><span className="eyebrow">ESTABLISHED 19 SEPTEMBER 2017</span><h1>Helping people<br />find their own<br /><em>way forward.</em></h1><p>Education, health and opportunity. Working together for a more compassionate tomorrow.</p><Action to="/about/journey">Discover our story</Action></div></section><section className="welcome animate-in"><span className="flower">✳</span><span className="eyebrow">WELCOME TO OUR FOUNDATION</span><h2>Compassion in action.<br /><em>Progress with purpose.</em></h2><p>Established in 2017, S M Lok Kalyan India Foundation works towards the wellbeing and empowerment of underprivileged children, youth, women and families through education, healthcare, agriculture and grassroots development.</p><Action to="/about/journey">About the foundation</Action></section><section className="founder-home split animate-in"><div className="founder-copy"><span className="eyebrow">FROM THE FOUNDER'S DESK</span><h2>Rooted in experience.<br /><em>Guided by service.</em></h2><p>Ranjan Kumar's journey, his family's commitment to education, and a deeply personal experience with healthcare shaped the foundation's purpose.</p><strong>Ranjan Kumar</strong><span className="minor">Founder & President</span><Action to="/about/founder">Read his full message</Action></div><div className="founder-photo"><Pic name="founder.jpg" alt="Ranjan Kumar, founder and president" /></div></section><section className="mission-home split animate-in"><div className="mission-visual"><Pic name="event-5.jpg" alt="Foundation educational programme" /><div className="round-image"><Pic name="event-7.jpg" alt="Foundation community programme" /></div><div className="year-label">EST.<strong>2017</strong></div></div><div className="mission-copy"><span className="eyebrow">WHAT GUIDES US</span><h2>Our mission<br /><em>& vision.</em></h2><h3>Our Vision</h3><p>To act as a catalyst for sustainable change in the lives of underprivileged children, youth and women through a life-cycle approach to development.</p><h3>Our Mission</h3><p>To contribute positively to India's development by addressing healthcare, education and agricultural challenges faced by disadvantaged families.</p><Action to="/about/mission-vision">Explore our complete mission & vision</Action></div></section><section className="work-home"><div className="section-heading animate-in"><div><span className="eyebrow">OUR FOCUS</span><h2>Our work. <em>Our commitment.</em></h2></div><Action to="/initiatives">Explore initiatives</Action></div><div className="work-grid">{[['edu-1.jpg', 'Education & Literacy', '/work/education'], ['healthcare/healthcare-1.jpeg', 'Healthcare', '/work/health'], ['ngovillagephoto/village-1.jpg', 'Village Development', '/work/villages']].map(([pic, title, path]) => <Link to={path} className="work-card animate-in" key={path}><Pic name={pic} alt={title} /><div><h3>{title}</h3><ArrowUpRight /></div></Link>)}</div></section><section className="gallery-home animate-in"><div className="section-heading"><div><span className="eyebrow">REAL MOMENTS</span><h2>A glimpse into <em>our journey.</em></h2></div><Action to="/gallery">View gallery</Action></div><div className="gallery-grid">{['event-1.jpg', 'event-8.jpg', 'event-4.jpg', 'event-9.jpg'].map(f => <Pic key={f} name={f} alt="Foundation event photograph" />)}</div></section><section className="bottom-cta animate-in"><h2>Together, we can<br />make a difference.</h2><Action to="/contact">Get in touch</Action></section></> }
+const tickerSlogan = 'सर्वे भवन्तु सुखिनः। सर्वे सन्तु निरामयाः।';
+const mantraGraphemes = typeof Intl.Segmenter === 'function'
+  ? Array.from(new Intl.Segmenter('hi', { granularity: 'grapheme' }).segment(mantra), ({ segment }) => segment)
+  : Array.from(mantra);
+
+function PrayerTicker() {
+  return <div className="prayer-ticker">
+    <span className="prayer-ticker-label">OUR GUIDING PRAYER</span>
+    <div className="prayer-ticker-window">
+      <span className="visually-hidden">{tickerSlogan}</span>
+      <div className="prayer-ticker-track" aria-hidden="true">
+        {[0, 1, 2, 3].map(index => <span className="prayer-ticker-item" key={index}>{tickerSlogan}</span>)}
+      </div>
+    </div>
+  </div>;
+}
+
+function AnimatedMantra() {
+  return <section className="animated-mantra">
+    <span className="eyebrow">OUR GUIDING PRAYER</span>
+    <p className="animated-mantra-text" lang="hi">
+      <span className="visually-hidden">{mantra}</span>
+      <span className="animated-mantra-visual" aria-hidden="true">
+        {mantraGraphemes.map((grapheme, index) => <span key={`${index}-${grapheme}`} style={{ animationDelay: `${index * 24}ms` }}>{grapheme}</span>)}
+      </span>
+    </p>
+  </section>;
+}
+
+const homePhotos = [
+  { file: 'mainpage-education.jpg', title: 'Supporting children through education', alt: 'Children and volunteers at an education support programme' },
+  { file: 'mainpage-healthcare.jpg', title: 'Community health and awareness', alt: 'Community members attending a health awareness programme' },
+  { file: 'mainpage-community.jpg', title: 'Helping families in need', alt: 'Families receiving support from the foundation' },
+  { file: 'mainpage-solar.jpeg', title: 'Building sustainable communities', alt: 'Community members at a solar power installation' }
+];
+
+function HomePhotoSlideshow() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide(index => (index + 1) % homePhotos.length);
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return <section className="home-photo-section animate-in">
+    <div className="home-photo-heading">
+      <span className="eyebrow">OUR WORK IN ACTION</span>
+      <h2>Small acts. <em>Lasting change.</em></h2>
+    </div>
+    <div className="home-photo-stage" aria-label="Foundation programmes slideshow">
+      {homePhotos.map((photo, index) => <figure
+        className={`home-photo-slide${index === activeSlide ? ' is-active' : ''}`}
+        key={photo.file}
+        aria-hidden={index !== activeSlide}
+      >
+        <Pic name={`mainpagephoto/${photo.file}`} alt={photo.alt} />
+        <figcaption>{photo.title}</figcaption>
+      </figure>)}
+      <span className="home-photo-count" aria-hidden="true">
+        {String(activeSlide + 1).padStart(2, '0')} / {String(homePhotos.length).padStart(2, '0')}
+      </span>
+    </div>
+    <div className="home-photo-controls" role="group" aria-label="Choose a programme photo">
+      {homePhotos.map((photo, index) => <button
+        key={photo.file}
+        className={index === activeSlide ? 'is-active' : ''}
+        type="button"
+        aria-label={`Show photo: ${photo.title}`}
+        aria-pressed={index === activeSlide}
+        onClick={() => setActiveSlide(index)}
+      />)}
+    </div>
+  </section>;
+}
+
+function Home() {
+  return <>
+    <PrayerTicker />
+    <section className="hero">
+      <Pic name="home-hero.png" alt="Illustration of community education, healthcare, agriculture and renewable energy" />
+      <div className="home-circle">
+        <span className="eyebrow">ESTABLISHED 19 SEPTEMBER 2017</span>
+        <h1>Helping people<br />find their own<br /><em>way forward.</em></h1>
+        <p>Education, health and opportunity. Working together for a more compassionate tomorrow.</p>
+        <Action to="/about/journey">Discover our story</Action>
+      </div>
+    </section>
+    <HomePhotoSlideshow />
+    <AnimatedMantra />
+    <section className="welcome animate-in">
+      <span className="flower">✳</span>
+      <span className="eyebrow">WELCOME TO OUR FOUNDATION</span>
+      <h2>Compassion in action.<br /><em>Progress with purpose.</em></h2>
+      <p>Established in 2017, S M Lok Kalyan India Foundation works towards the wellbeing and empowerment of underprivileged children, youth, women and families through education, healthcare, agriculture and grassroots development.</p>
+      <Action to="/about/journey">About the foundation</Action>
+    </section>
+    <section className="founder-home split animate-in">
+      <div className="founder-copy">
+        <span className="eyebrow">FROM THE FOUNDER'S DESK</span>
+        <h2>Rooted in experience.<br /><em>Guided by service.</em></h2>
+        <p>Ranjan Kumar's journey, his family's commitment to education, and a deeply personal experience with healthcare shaped the foundation's purpose.</p>
+        <strong>Ranjan Kumar</strong>
+        <span className="minor">Founder & President</span>
+        <Action to="/about/founder">Read his full message</Action>
+      </div>
+      <div className="founder-photo"><Pic name="founder-message.jpg" alt="Ranjan Kumar, founder and president" /></div>
+    </section>
+    <section className="mission-home split animate-in">
+      <div className="mission-visual">
+        <Pic name="mainpagephoto/mainpage-education.jpg" alt="Children and volunteers at a foundation education programme" />
+        <div className="round-image"><Pic name="mainpagephoto/mainpage-solar.jpeg" alt="Community solar power installation" /></div>
+        <div className="year-label">EST.<strong>2017</strong></div>
+      </div>
+      <div className="mission-copy">
+        <span className="eyebrow">WHAT GUIDES US</span>
+        <h2>Our mission<br /><em>& vision.</em></h2>
+        <h3>Our Vision</h3>
+        <p>To act as a catalyst for sustainable change in the lives of underprivileged children, youth and women through a life-cycle approach to development.</p>
+        <h3>Our Mission</h3>
+        <p>To contribute positively to India's development by addressing healthcare, education and agricultural challenges faced by disadvantaged families.</p>
+        <Action to="/about/mission-vision">Explore our complete mission & vision</Action>
+      </div>
+    </section>
+    <section className="work-home">
+      <div className="section-heading animate-in">
+        <div><span className="eyebrow">OUR FOCUS</span><h2>Our work. <em>Our commitment.</em></h2></div>
+        <Action to="/initiatives">Explore initiatives</Action>
+      </div>
+      <div className="work-grid">
+        {[
+          ['edu-1.jpg', 'Education & Literacy', '/work/education'],
+          ['healthcare/healthcare-1.jpeg', 'Healthcare', '/work/health'],
+          ['ngovillagephoto/village-1.jpg', 'Village Development', '/work/villages']
+        ].map(([pic, title, path]) => <Link to={path} className="work-card animate-in" key={path}>
+          <Pic name={pic} alt={title} />
+          <div><h3>{title}</h3><ArrowUpRight /></div>
+        </Link>)}
+      </div>
+    </section>
+    <section className="gallery-home animate-in">
+      <div className="section-heading">
+        <div><span className="eyebrow">REAL MOMENTS</span><h2>A glimpse into <em>our journey.</em></h2></div>
+        <Action to="/gallery">View gallery</Action>
+      </div>
+      <div className="gallery-grid">{['event-1.jpg', 'event-8.jpg', 'event-4.jpg', 'event-9.jpg'].map(file => <Pic key={file} name={file} alt="Foundation event photograph" />)}</div>
+    </section>
+    <section className="bottom-cta animate-in">
+      <h2>Together, we can<br />make a difference.</h2>
+      <Action to="/contact">Get in touch</Action>
+    </section>
+  </>;
+}
 function Journey() { return <><Title kicker="ABOUT US / OUR JOURNEY" title={<>A foundation built<br /><em>on purpose.</em></>} subtitle="Our beginning, our philosophy and the commitment behind our work." /><section className="article-split animate-in"><Pic name="event-7.jpg" alt="Original school and community photograph" /><div><span className="eyebrow">ESTABLISHED IN 2017</span><h2>Our story</h2><p>S M Lok Kalyan India Foundation was set up on 19 September 2017, guided by the Sanskrit prayer that wishes happiness, health and wellbeing for all.</p><p>The trust works for the upliftment of underprivileged people and for securing the rightful place of women in society through education and skills.</p><p>Its vision is grounded in enabling civil society to participate actively in comprehensive, sustainable change.</p></div></section><section className="document-section"><div className="document-intro"><span className="eyebrow">THE FOUNDATION'S WORDS</span><h2>About us &<br />our beginnings.</h2></div><SourceText name="master" from={21} /></section><section className="link-banner"><h2>Meet the person behind the foundation.</h2><Action to="/about/founder">Founder’s Message</Action></section></> }
 function Mission() { return <><Title kicker="ABOUT US / MISSION & VISION" title={<>Our purpose.<br /><em>Our promise.</em></>} subtitle="The values and goals that guide S M Lok Kalyan India Foundation." /><section className="mission-detail split animate-in"><div className="mission-visual"><Pic name="event-5.jpg" alt="Original foundation programme" /><div className="round-image"><Pic name="event-7.jpg" alt="Foundation school programme" /></div></div><div><span className="eyebrow">OUR VISION</span><h2>Sustainable change, together.</h2><p>{source.master[24]}</p><p>{source.master[25]}</p><span className="eyebrow">OUR MISSION</span><h2>Empowerment through action.</h2><p>{source.master[26]}</p><p>{source.master[27]}</p></div></section><section className="mantra-feature"><span className="eyebrow">OUR GUIDING PRAYER</span><h2>{mantra}</h2><p>May all be happy, healthy and free from suffering.</p></section></> }
 const founderMessageSections = [

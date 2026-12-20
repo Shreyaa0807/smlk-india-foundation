@@ -680,3 +680,375 @@
     font-size: 14px;
   }
 }
+
+.prayer-ticker {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  overflow: hidden;
+  padding: 13px 6%;
+  background: #165637;
+  color: #fff;
+}
+
+.prayer-ticker-label {
+  flex: 0 0 auto;
+  color: #d7eddf;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+.prayer-ticker-window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.prayer-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: prayer-ticker-flow 30s linear infinite;
+}
+
+.prayer-ticker-item {
+  flex: 0 0 auto;
+  padding-right: 56px;
+  color: #fff;
+  font-family: Arial, 'Noto Sans Devanagari', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.animated-mantra {
+  margin-top: 32px;
+  padding: 54px 8% 60px;
+  background-color: #f7faf7;
+  background-image: radial-gradient(rgba(27, 101, 62, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+  text-align: center;
+}
+
+.animated-mantra .eyebrow {
+  margin-bottom: 12px;
+}
+
+.animated-mantra-text {
+  max-width: 1120px;
+  margin: 0 auto;
+  color: #164b31;
+  font-family: Arial, 'Noto Sans Devanagari', sans-serif;
+  font-size: clamp(22px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.9;
+}
+
+.animated-mantra-visual > span {
+  display: inline-block;
+  white-space: pre;
+  animation: mantra-letter-form 0.48s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.welcome {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 86px 8% 94px;
+  background: linear-gradient(135deg, #12482f, #1d6842);
+  color: #fff;
+}
+
+.welcome .flower,
+.welcome .eyebrow {
+  color: #cde99b;
+}
+
+.welcome h2,
+.welcome h2 em {
+  color: #fff;
+  font-weight: 800;
+}
+
+.welcome p {
+  max-width: 780px;
+  margin: 0 auto 28px;
+  color: #edf5ef;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.welcome .action {
+  background: #f3faef;
+  color: #155334;
+}
+
+.welcome .action:hover {
+  background: #d9edc3;
+}
+
+.founder-home {
+  background-color: #f9fbf8;
+  background-image: radial-gradient(rgba(27, 101, 62, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.founder-copy p {
+  color: #344b3b;
+  font-weight: 600;
+}
+
+.founder-copy h2 {
+  font-weight: 800;
+}
+
+.founder-copy strong {
+  font-weight: 800;
+}
+
+.founder-copy .minor {
+  color: #53685b;
+  font-weight: 700;
+}
+
+.mission-home {
+  background: linear-gradient(135deg, #e8f2e9, #f8fbf8);
+}
+
+.mission-copy p {
+  color: #344b3b;
+  font-weight: 600;
+}
+
+.work-home {
+  background-color: #e4efe5;
+  background-image: linear-gradient(rgba(27, 101, 62, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 101, 62, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.gallery-home {
+  background-color: #f5f9f5;
+  background-image: radial-gradient(rgba(27, 101, 62, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes prayer-ticker-flow {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes mantra-letter-form {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(0.28em) scale(0.82);
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+    clip-path: inset(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .prayer-ticker {
+    gap: 14px;
+    padding: 11px 6%;
+  }
+
+  .prayer-ticker-label {
+    font-size: 8px;
+  }
+
+  .prayer-ticker-item {
+    font-size: 15px;
+    padding-right: 38px;
+  }
+
+  .animated-mantra {
+    margin-top: 22px;
+    padding: 42px 6%;
+  }
+
+  .animated-mantra-text {
+    font-size: 23px;
+    line-height: 1.8;
+  }
+
+  .welcome {
+    padding: 65px 6%;
+  }
+}
+
+.home-photo-section {
+  padding: 64px 0 72px;
+  background: #fff;
+}
+
+.home-photo-heading {
+  max-width: 1280px;
+  padding: 0 8%;
+  margin: 0 auto 26px;
+}
+
+.home-photo-heading .eyebrow {
+  margin-bottom: 12px;
+}
+
+.home-photo-heading h2 {
+  margin: 0;
+  color: #203b2c;
+  font-size: clamp(34px, 4vw, 54px);
+}
+
+.home-photo-stage {
+  position: relative;
+  width: 100%;
+  min-height: 340px;
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e8f0e9;
+  box-shadow: 0 20px 50px rgba(17, 56, 35, 0.14);
+}
+
+.home-photo-stage::after {
+  position: absolute;
+  z-index: 1;
+  inset: 45% 0 0;
+  background: linear-gradient(0deg, rgba(7, 31, 21, 0.72), transparent);
+  content: '';
+  pointer-events: none;
+}
+
+.home-photo-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.home-photo-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.home-photo-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.home-photo-slide figcaption {
+  position: absolute;
+  z-index: 2;
+  bottom: 30px;
+  left: 34px;
+  max-width: calc(100% - 68px);
+  color: #fff;
+  font-size: clamp(18px, 2.4vw, 28px);
+  font-weight: 800;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.42);
+}
+
+.home-photo-count {
+  position: absolute;
+  z-index: 2;
+  top: 24px;
+  right: 24px;
+  padding: 9px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 999px;
+  background: rgba(15, 47, 31, 0.45);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  backdrop-filter: blur(8px);
+}
+
+.home-photo-controls {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 21px;
+}
+
+.home-photo-controls button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #b7c9bc;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.home-photo-controls button.is-active {
+  width: 28px;
+  background: #1b7847;
+}
+
+.home-photo-controls button:focus-visible {
+  outline: 2px solid #1b7847;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .home-photo-section {
+    padding: 48px 0 52px;
+  }
+
+  .home-photo-heading {
+    padding: 0 6%;
+  }
+
+  .home-photo-stage {
+    width: 100%;
+    height: 300px;
+    min-height: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+
+  .home-photo-stage::after {
+    inset: 35% 0 0;
+  }
+
+  .home-photo-slide figcaption {
+    bottom: 22px;
+    left: 20px;
+    max-width: calc(100% - 40px);
+  }
+
+  .home-photo-count {
+    top: 16px;
+    right: 16px;
+  }
+}
