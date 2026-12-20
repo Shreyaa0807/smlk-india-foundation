@@ -16,6 +16,7 @@ function Reveal() { const location = useLocation(); useEffect(() => { window.scr
 function Title({ kicker, title, subtitle, className = '' }) { return <section className={`page-title ${className}`}><span className="eyebrow">{kicker}</span><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</section> }
 const agricultureHeroSlides = ['KS-1.jpeg', 'KS-2.jpg', 'KS-3.jpg'];
 const healthcareHeroSlides = ['healthcare-1.jpeg', 'healthcare-2.jpeg', 'healthcare-3.jpeg'];
+const villageHeroSlides = ['village-1.jpg', 'village-2.jpg', 'village-3.jpg'];
 function SlideshowTitle({ d, folder, images, className }) {
   const [activeSlide, setActiveSlide] = useState(0);
   useEffect(() => {
@@ -77,19 +78,23 @@ function WorkPage({ id }) {
     ? ['KS-3.jpg', 'KS-4.jfif', 'KS-6.jpg']
     : id === 'health'
       ? ['healthcare-4.jpeg', 'healthcare-5.jpeg', 'healthcare-6.jpeg']
-      : ['edu-1.jpg', 'edu-2.jpg', 'edu-3.jpg'];
-  const featuredAlt = id === 'agriculture' ? 'Agriculture and farmers programme' : id === 'health' ? 'Healthcare programme' : 'Education and literacy programme';
-  const featuredPage = id === 'education' || id === 'agriculture' || id === 'health';
+      : id === 'villages'
+        ? villageHeroSlides
+        : ['edu-1.jpg', 'edu-2.jpg', 'edu-3.jpg'];
+  const featuredAlt = id === 'agriculture' ? 'Agriculture and farmers programme' : id === 'health' ? 'Healthcare programme' : id === 'villages' ? 'Village development programme' : 'Education and literacy programme';
+  const featuredPage = id === 'education' || id === 'agriculture' || id === 'health' || id === 'villages';
   return <>
     {id === 'agriculture'
       ? <SlideshowTitle d={d} folder="agriphoto" images={agricultureHeroSlides} className="agriculture-page-title" />
       : id === 'health'
         ? <SlideshowTitle d={d} folder="healthcare" images={healthcareHeroSlides} className="healthcare-page-title" />
+        : id === 'villages'
+          ? <SlideshowTitle d={d} folder="ngovillagephoto" images={villageHeroSlides} className="village-page-title" />
       : <Title kicker={d.tag} title={<>{d.title.split(' & ')[0]}<br /><em>{d.title.includes(' & ') ? '& ' + d.title.split(' & ').slice(1).join(' & ') : ''}</em></>} subtitle={d.desc} className={id === 'education' ? 'education-page-title' : ''} />}
     {featuredPage
-      ? <section className={`education-detail animate-in${id === 'agriculture' ? ' agriculture-detail' : id === 'health' ? ' healthcare-detail' : ''}`}>
+      ? <section className={`education-detail animate-in${id === 'agriculture' ? ' agriculture-detail' : id === 'health' ? ' healthcare-detail' : id === 'villages' ? ' village-detail' : ''}`}>
           <div className="education-gallery">
-            {featuredImages.map((image, index) => <figure key={image}><Pic name={id === 'agriculture' ? `agriphoto/${image}` : id === 'health' ? `healthcare/${image}` : image} alt={`${featuredAlt} ${index + 1}`} /></figure>)}
+            {featuredImages.map((image, index) => <figure key={image}><Pic name={id === 'agriculture' ? `agriphoto/${image}` : id === 'health' ? `healthcare/${image}` : id === 'villages' ? `ngovillagephoto/${image}` : image} alt={`${featuredAlt} ${index + 1}`} /></figure>)}
           </div>
           <div className="education-summary">
             <div className="education-summary-heading"><span className="eyebrow">AT A GLANCE</span><h2>In brief.</h2></div>

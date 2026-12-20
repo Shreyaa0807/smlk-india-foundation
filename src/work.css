@@ -45,7 +45,8 @@
 
 .page-title.education-page-title,
 .page-title.agriculture-page-title,
-.page-title.healthcare-page-title {
+.page-title.healthcare-page-title,
+.page-title.village-page-title {
   position: relative;
   isolation: isolate;
   min-height: 360px;
@@ -60,7 +61,8 @@
 .page-title.education-page-title::before,
 .page-title.education-page-title::after,
 .page-title.agriculture-page-title::after,
-.page-title.healthcare-page-title::after {
+.page-title.healthcare-page-title::after,
+.page-title.village-page-title::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -84,7 +86,8 @@
 
 .page-title.education-page-title .eyebrow,
 .page-title.agriculture-page-title .eyebrow,
-.page-title.healthcare-page-title .eyebrow {
+.page-title.healthcare-page-title .eyebrow,
+.page-title.village-page-title .eyebrow {
   color: #d8eddf;
 }
 
@@ -96,14 +99,18 @@
 .page-title.agriculture-page-title > p,
 .page-title.healthcare-page-title h1,
 .page-title.healthcare-page-title h1 em,
-.page-title.healthcare-page-title > p {
+.page-title.healthcare-page-title > p,
+.page-title.village-page-title h1,
+.page-title.village-page-title h1 em,
+.page-title.village-page-title > p {
   color: #fff;
   text-shadow: 0 3px 18px rgba(0, 0, 0, 0.25);
 }
 
 .page-title.education-page-title > p,
 .page-title.agriculture-page-title > p,
-.page-title.healthcare-page-title > p {
+.page-title.healthcare-page-title > p,
+.page-title.village-page-title > p {
   max-width: 760px;
 }
 
@@ -178,7 +185,8 @@
 @media (max-width: 900px) {
   .page-title.education-page-title,
   .page-title.agriculture-page-title,
-  .page-title.healthcare-page-title {
+  .page-title.healthcare-page-title,
+  .page-title.village-page-title {
     min-height: 320px;
   }
 
@@ -201,7 +209,8 @@
 @media (max-width: 600px) {
   .page-title.education-page-title,
   .page-title.agriculture-page-title,
-  .page-title.healthcare-page-title {
+  .page-title.healthcare-page-title,
+  .page-title.village-page-title {
     min-height: 280px;
   }
 
